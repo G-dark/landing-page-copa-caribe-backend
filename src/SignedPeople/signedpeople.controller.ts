@@ -88,6 +88,13 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+try {
+  await transporter.verify();
+  console.log("Conexión SMTP establecida correctamente");
+} catch (error) {
+  console.error("Error de conexión SMTP:", error);
+}
+
 const data = await transporter.sendMail({
   from: process.env.GMAIL_USER,
   to: email,
@@ -95,7 +102,7 @@ const data = await transporter.sendMail({
   html: mail,
 });
  console.log("Email sent:", data);
- 
+
     return { success: "Email sent successfully!" };
   } catch (error) {
     return { error: "Failed to send the email" };
